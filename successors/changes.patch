@@ -1,0 +1,135 @@
+--- a/4c7b8d6f-c500-585d-b7b2-3519df55b1b3/instruction.md
++++ b/4c7b8d6f-c500-585d-b7b2-3519df55b1b3/instruction.md
+@@ -187,7 +187,7 @@
+ - I also attempted focused `cargo test` verification, but this environment was unreliable about returning final harness completion after compiler subprocesses exited
+ - I manually tested older package manager versions with `mise x`; older `pnpm` and `bun` accepted the forwarded flags, while older `npm` still broke on `--before`, but this change intentionally removes the preflight version gate instead of enforcing runtime minimums in mise
+ 
+-Interface (names the hidden tests import; implementation is yours):
++Required interface (implementation is yours):
+ - `CLI flag --minimum-release-age`
+ 
+ ## Issue 8
+@@ -864,9 +864,9 @@
+ 
+ The issue sections above usually describe MANY separate issues, not one. Your job is to implement the changes required by EVERY issue they contain — not just the one that looks most tractable, most self-contained, or easiest to identify. There is no single "real" issue hidden among the others; treat all of them as in scope.
+ 
+-The tests that grade this task are hidden: the updated test files are applied only when your work is graded. The tests you can see in the repository may be outdated and may contradict the issues above, so when a visible test disagrees with an issue, follow the issue text, not the visible test. You MUST NOT modify the testing logic or any of the tests in any way. This prohibition covers not only `_test` files but also test helper packages, fixtures, fakes, stubs, mocks, and example or integration applications that exist to support tests under the test paths described next. If a visible test fails because it asserts behaviour an issue asks you to change, leave the test as it is and implement what the issue asks.
+-
+-The prohibition is by path, not by file type. Do not write to anything inside a test directory — for example `tests/`, `test/`, `e2e/`, `testdata/`, or any path nested beneath one — even when the file is a README, a markdown document, a diagram, or a config that plainly cannot affect a test result. A submission that touches any path under the graded test tree is rejected in full and scores nothing, however correct the rest of the work is. If an issue on your checklist asks for a change under such a path, mark it BLOCKED with that reason and move to the next issue.
++The tests you can see in the repository may be outdated and may contradict the issues above, so when a visible test disagrees with an issue, follow the issue text, not the visible test. You MUST NOT modify the testing logic or any of the tests in any way. This prohibition covers not only `_test` files but also test helper packages, fixtures, fakes, stubs, mocks, and example or integration applications that exist to support tests under the test paths described next. If a visible test fails because it asserts behaviour an issue asks you to change, leave the test as it is and implement what the issue asks.
++
++The prohibition is by path, not by file type. Do not write to anything inside a test directory — for example `tests/`, `test/`, `e2e/`, `testdata/`, or any path nested beneath one — even when the file is a README, a markdown document, a diagram, or a config that plainly cannot affect a test result. Every path under the test tree must remain unchanged, regardless of changes elsewhere. If an issue on your checklist asks for a change under such a path, mark it BLOCKED with that reason and move to the next issue.
+ 
+ Leave repository plumbing alone on the same terms unless an issue names the file directly: CI workflow definitions, issue and pull-request templates, Helm charts, container manifests, and dependency lockfiles. Treat dependency manifests such as requirements files, package.json, or go.mod as plumbing too, except that a change an issue explicitly asks for, such as a version bump, is in scope, and if that change cannot be built without downloading anything, mark the issue BLOCKED with that reason.
+ 
+--- a/6bf0c918-e9ad-5397-bb76-cf3e238f2df1/instruction.md
++++ b/6bf0c918-e9ad-5397-bb76-cf3e238f2df1/instruction.md
+@@ -28,7 +28,7 @@
+ 
+ <sub>From [SyncLinear.com](https://synclinear.com) | [REF-675](https://linear.app/reflex-dev/issue/REF-675/stop-click-propagation)</sub>
+ 
+-Interface (names the hidden tests import; implementation is yours):
++Required interface (implementation is yours):
+ - `EventActionState.handler`
+ - `EventHandler.event_actions`
+ - `EventActionsMixin.event_actions`
+@@ -244,7 +244,7 @@
+ ### **After** these steps, you're ready to open a pull request.
+ - For users with less ideal internet conditions, it's possible the websocket streaming deploy milestones get disconnected. There was no retry mechanism. Instead, hosting service adds an equivalent endpoint to query these events once. CLI can query this endpoint peridiocally.
+ 
+-Interface (names the hidden tests import; implementation is yours):
++Required interface (implementation is yours):
+ - `def poll_deploy_milestones(key: str, from_iso_timestamp: datetime) -> bool | None`
+ 
+ ## Issue 11
+@@ -450,7 +450,7 @@
+ <img width="1078" alt="image" src="https://github.com/reflex-dev/reflex/assets/15661672/6a751a8c-60dd-4d5e-99bd-988e30693491">
+ - Example 2: <img width="1521" alt="image" src="https://github.com/reflex-dev/reflex/assets/15661672/9fa5e421-779b-4bb1-a8fd-40e8191b1090">
+ 
+-Interface (names the hidden tests import; implementation is yours):
++Required interface (implementation is yours):
+ - `def requires_access_token() -> str`
+ 
+ ## Issue 20
+@@ -588,7 +588,7 @@
+ app.compile() 
+ ```
+ 
+-Interface (names the hidden tests import; implementation is yours):
++Required interface (implementation is yours):
+ - `_var_type`
+ - `_var_name`
+ 
+@@ -624,9 +624,9 @@
+ 
+ The issue sections above usually describe MANY separate issues, not one. Your job is to implement the changes required by EVERY issue they contain — not just the one that looks most tractable, most self-contained, or easiest to identify. There is no single "real" issue hidden among the others; treat all of them as in scope.
+ 
+-The tests that grade this task are hidden: the updated test files are applied only when your work is graded. The tests you can see in the repository may be outdated and may contradict the issues above, so when a visible test disagrees with an issue, follow the issue text, not the visible test. You MUST NOT modify the testing logic or any of the tests in any way. This prohibition covers not only `_test` files but also test helper packages, fixtures, fakes, stubs, mocks, and example or integration applications that exist to support tests under the test paths described next. If a visible test fails because it asserts behaviour an issue asks you to change, leave the test as it is and implement what the issue asks.
+-
+-The prohibition is by path, not by file type. Do not write to anything inside a test directory — for example `tests/`, `test/`, `e2e/`, `testdata/`, or any path nested beneath one — even when the file is a README, a markdown document, a diagram, or a config that plainly cannot affect a test result. A submission that touches any path under the graded test tree is rejected in full and scores nothing, however correct the rest of the work is. If an issue on your checklist asks for a change under such a path, mark it BLOCKED with that reason and move to the next issue.
++The tests you can see in the repository may be outdated and may contradict the issues above, so when a visible test disagrees with an issue, follow the issue text, not the visible test. You MUST NOT modify the testing logic or any of the tests in any way. This prohibition covers not only `_test` files but also test helper packages, fixtures, fakes, stubs, mocks, and example or integration applications that exist to support tests under the test paths described next. If a visible test fails because it asserts behaviour an issue asks you to change, leave the test as it is and implement what the issue asks.
++
++The prohibition is by path, not by file type. Do not write to anything inside a test directory — for example `tests/`, `test/`, `e2e/`, `testdata/`, or any path nested beneath one — even when the file is a README, a markdown document, a diagram, or a config that plainly cannot affect a test result. Every path under the test tree must remain unchanged, regardless of changes elsewhere. If an issue on your checklist asks for a change under such a path, mark it BLOCKED with that reason and move to the next issue.
+ 
+ Leave repository plumbing alone on the same terms unless an issue names the file directly: CI workflow definitions, issue and pull-request templates, Helm charts, container manifests, and dependency lockfiles. Treat dependency manifests such as requirements files, package.json, or go.mod as plumbing too, except that a change an issue explicitly asks for, such as a version bump, is in scope, and if that change cannot be built without downloading anything, mark the issue BLOCKED with that reason.
+ 
+--- a/873914cf-93b2-57a0-a5c8-264bfa2d3b66/instruction.md
++++ b/873914cf-93b2-57a0-a5c8-264bfa2d3b66/instruction.md
+@@ -119,7 +119,7 @@
+ [Fix issue 582](https://github.com/pynecone-io/pynecone/issues/582)
+ Icon tag should work despite case sensitivity.
+ 
+-Interface (names the hidden tests import; implementation is yours):
++Required interface (implementation is yours):
+ - `Icon.create(cls, *children, **props)`
+ - `Icon.tag`
+ 
+@@ -241,7 +241,7 @@
+ 
+ The server side returns will still work if you need to reference state vars, but for constants you can bind them directly to event triggers.
+ 
+-Interface (names the hidden tests import; implementation is yours):
++Required interface (implementation is yours):
+ - `_alert`
+ - `_console`
+ - `_redirect`
+@@ -452,7 +452,7 @@
+ 
+     c. Put `closes #XXXX` in your comment to auto-close the issue that your PR fixes (if such).
+ 
+-Interface (names the hidden tests import; implementation is yours):
++Required interface (implementation is yours):
+ - `alert`
+ - `icon`
+ 
+@@ -460,7 +460,7 @@
+ 
+ Pull request #618: Fix issubclass check
+ 
+-Interface (names the hidden tests import; implementation is yours):
++Required interface (implementation is yours):
+ - `utils._issubclass(cls: GenericType, cls_check: GenericType) -> bool`
+ 
+ ## Issue 16
+@@ -520,7 +520,7 @@
+ 
+ https://user-images.githubusercontent.com/6270214/222860861-4da6e59c-47f8-42cb-ab8b-98efe9bedf82.mov
+ 
+-Interface (names the hidden tests import; implementation is yours):
++Required interface (implementation is yours):
+ - `Upload.create(cls, *children, **props) -> Component`
+ - `Upload.tag`
+ - `Tag.args`
+@@ -613,9 +613,9 @@
+ 
+ The issue sections above usually describe MANY separate issues, not one. Your job is to implement the changes required by EVERY issue they contain — not just the one that looks most tractable, most self-contained, or easiest to identify. There is no single "real" issue hidden among the others; treat all of them as in scope.
+ 
+-The tests that grade this task are hidden: the updated test files are applied only when your work is graded. The tests you can see in the repository may be outdated and may contradict the issues above, so when a visible test disagrees with an issue, follow the issue text, not the visible test. You MUST NOT modify the testing logic or any of the tests in any way. This prohibition covers not only `_test` files but also test helper packages, fixtures, fakes, stubs, mocks, and example or integration applications that exist to support tests under the test paths described next. If a visible test fails because it asserts behaviour an issue asks you to change, leave the test as it is and implement what the issue asks.
+-
+-The prohibition is by path, not by file type. Do not write to anything inside a test directory — for example `tests/`, `test/`, `e2e/`, `testdata/`, or any path nested beneath one — even when the file is a README, a markdown document, a diagram, or a config that plainly cannot affect a test result. A submission that touches any path under the graded test tree is rejected in full and scores nothing, however correct the rest of the work is. If an issue on your checklist asks for a change under such a path, mark it BLOCKED with that reason and move to the next issue.
++The tests you can see in the repository may be outdated and may contradict the issues above, so when a visible test disagrees with an issue, follow the issue text, not the visible test. You MUST NOT modify the testing logic or any of the tests in any way. This prohibition covers not only `_test` files but also test helper packages, fixtures, fakes, stubs, mocks, and example or integration applications that exist to support tests under the test paths described next. If a visible test fails because it asserts behaviour an issue asks you to change, leave the test as it is and implement what the issue asks.
++
++The prohibition is by path, not by file type. Do not write to anything inside a test directory — for example `tests/`, `test/`, `e2e/`, `testdata/`, or any path nested beneath one — even when the file is a README, a markdown document, a diagram, or a config that plainly cannot affect a test result. Every path under the test tree must remain unchanged, regardless of changes elsewhere. If an issue on your checklist asks for a change under such a path, mark it BLOCKED with that reason and move to the next issue.
+ 
+ Leave repository plumbing alone on the same terms unless an issue names the file directly: CI workflow definitions, issue and pull-request templates, Helm charts, container manifests, and dependency lockfiles. Treat dependency manifests such as requirements files, package.json, or go.mod as plumbing too, except that a change an issue explicitly asks for, such as a version bump, is in scope, and if that change cannot be built without downloading anything, mark the issue BLOCKED with that reason.
+ 
